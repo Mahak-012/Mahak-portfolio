@@ -1,0 +1,24 @@
+/* ═══ responsive ═══ part of the global stylesheet — import order in main.jsx defines the cascade ═══ */
+
+/* ── responsive ─────────────────────────────────────────────── */
+
+@media (max-width: 940px) {
+  .hero { grid-template-columns: 1fr; padding-top: 48px; gap: 72px; }
+  .hero__visual { height: 500px; max-width: 440px; }
+  .about { grid-template-columns: 1fr; gap: 32px; }
+  .work-grid { grid-template-columns: 1fr 1fr; }
+  .skills__grid { grid-template-columns: 1fr 1fr; }
+  .contact__grid { grid-template-columns: 1fr; gap: 40px; }
+  .nav__links { display: none; }
+}
+
+@media (max-width: 620px) {
+  .work-grid { grid-template-columns: 1fr; }
+  .skills__grid { grid-template-columns: 1fr 1fr; }
+  .hero__visual { height: 420px; }
+  .hero__glow { width: 360px; height: 360px; top: 20px; }
+  .hero__dots { width: 120px; height: 90px; bottom: 50px; left: -6px; }
+  .form__row { grid-template-columns: 1fr; }
+  .contact__form { padding: 20px 18px 22px; }
+  .footer__copy { margin-left: 0; width: 100%; }
+}

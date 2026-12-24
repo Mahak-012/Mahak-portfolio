@@ -1,0 +1,86 @@
+/* ═══ experience ═══ part of the global stylesheet — import order in main.jsx defines the cascade ═══ */
+
+/* ── experience ─────────────────────────────────────────────── */
+
+.xp {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.xp__card {
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--teal);
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  box-shadow: var(--shadow);
+}
+.xp__card--featured {
+  background: linear-gradient(135deg, rgba(13, 148, 136, 0.12), rgba(6, 182, 212, 0.06)), var(--surface);
+  border-left-width: 4px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 14px 36px rgba(13, 148, 136, 0.16);
+}
+.xp__card--featured::after {
+  content: "";
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 190px;
+  height: 190px;
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.16), transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.xp__card--featured h3 { font-size: 19px; }
+.xp__top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.xp__logo {
+  height: 34px;
+  width: auto;
+  border-radius: 9px;
+  background: #fff;
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+}
+.xp__period {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--teal);
+  background: var(--teal-soft);
+  border-radius: 999px;
+  padding: 5px 14px;
+  margin-bottom: 12px;
+}
+.xp__card h3 { font-size: 17.5px; margin-bottom: 10px; }
+.xp__org { color: var(--teal); font-weight: 600; }
+.xp__card ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.xp__card li {
+  color: var(--muted);
+  font-size: 14.5px;
+  padding-left: 20px;
+  position: relative;
+}
+.xp__card li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 9px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--teal);
+}
+

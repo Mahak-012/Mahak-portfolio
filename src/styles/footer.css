@@ -1,0 +1,20 @@
+/* ═══ footer ═══ part of the global stylesheet — import order in main.jsx defines the cascade ═══ */
+
+/* ── footer ─────────────────────────────────────────────────── */
+
+.footer { border-top: 1px solid var(--line); padding: 26px 0; }
+.footer__inner {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.logo--footer {
+  font-size: 20px;
+  background: linear-gradient(90deg, var(--teal), var(--cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.footer__copy { color: var(--muted); font-size: 13.5px; margin-left: auto; }
+

@@ -1,0 +1,45 @@
+/* ═══ sections ═══ part of the global stylesheet — import order in main.jsx defines the cascade ═══ */
+
+/* ── sections ───────────────────────────────────────────────── */
+
+.section { padding: 64px 0; }
+.section__kicker,
+.hero__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--teal);
+  background: var(--teal-soft);
+  border-radius: 999px;
+  padding: 7px 16px;
+}
+.section__kicker::before,
+.hero__kicker::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--teal), var(--cyan));
+  box-shadow: 0 0 0 4px var(--teal-soft);
+}
+.section__title {
+  font-size: clamp(28px, 4vw, 40px);
+  letter-spacing: -1px;
+  margin: 14px 0 10px;
+}
+.section__title::after {
+  content: "";
+  display: block;
+  width: 58px;
+  height: 4px;
+  border-radius: 999px;
+  margin-top: 12px;
+  background: linear-gradient(90deg, var(--teal), var(--cyan));
+}
+.section__sub { color: var(--muted); font-size: 16px; max-width: 60ch; }
+

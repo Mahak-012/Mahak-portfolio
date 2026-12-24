@@ -1,0 +1,16 @@
+# dependencies
+node_modules/
+
+# build output (CI / Vercel / Netlify build it automatically)
+dist/
+dist-ssr/
+
+# logs
+*.log
+npm-debug.log*
+
+# editor & OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

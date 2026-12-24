@@ -1,0 +1,33 @@
+{
+  "name": "mahak-portfolio",
+  "description": "Personal portfolio of Mahak — Web Developer & Business & Growth Partner at Okiiee. Built with React + Vite.",
+  "version": "1.0.0",
+  "type": "module",
+  "author": "Mahak <mahakmimi01@gmail.com> (https://github.com/Mahak-012)",
+  "license": "MIT",
+  "homepage": "https://github.com/Mahak-012/Mahak-portfolio#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mahak-012/Mahak-portfolio.git"
+  },
+  "keywords": [
+    "portfolio",
+    "react",
+    "vite",
+    "web-developer",
+    "personal-website"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11"
+  }
+}

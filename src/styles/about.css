@@ -1,0 +1,108 @@
+/* ═══ about ═══ part of the global stylesheet — import order in main.jsx defines the cascade ═══ */
+
+/* ── about ──────────────────────────────────────────────────── */
+
+.about {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 44px;
+  margin-top: 28px;
+}
+
+.about__lead {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+
+.about__p { color: var(--muted); margin-bottom: 14px; font-size: 15.5px; }
+
+.about__focus {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+.about__focus-label { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.about__focus-chip {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--teal);
+  background: var(--teal-soft);
+  border-radius: 999px;
+  padding: 5px 12px;
+}
+
+.about__cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.about__company {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0d9488 0%, #0891b2 100%);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  color: #fff;
+  box-shadow: 0 14px 34px rgba(13, 148, 136, 0.35);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.about__company::after {
+  content: "";
+  position: absolute;
+  top: -70%;
+  right: -18%;
+  width: 230px;
+  height: 230px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.22), transparent 65%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.about__company:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(13, 148, 136, 0.42); }
+.about__company img {
+  width: 64px;
+  height: 64px;
+  flex: none;
+  border-radius: 16px;
+  background: #fff;
+  padding: 8px;
+}
+.about__company h3 { font-size: 19px; margin: 4px 0 5px; letter-spacing: -0.3px; }
+.about__company p { font-size: 13.5px; color: rgba(255, 255, 255, 0.92); line-height: 1.55; }
+.about__company-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  padding: 3px 11px;
+}
+.about-card {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+.about-card:hover { transform: translateY(-3px); border-color: var(--teal); }
+.about-card__dot {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--teal);
+  margin-bottom: 10px;
+}
+.about-card h3 { font-size: 16px; margin-bottom: 4px; }
+.about-card p { color: var(--muted); font-size: 14px; }
+

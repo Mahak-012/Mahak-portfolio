@@ -1,0 +1,125 @@
+/* ═══ contact ═══ part of the global stylesheet — import order in main.jsx defines the cascade ═══ */
+
+/* ── contact (fixed dark, dono themes me same) ──────────────── */
+
+.contact {
+  background: radial-gradient(1200px 500px at 70% -10%, rgba(13, 148, 136, 0.35), transparent 60%),
+              #0f172a;
+  color: #fff;
+  padding: 88px 0;
+  margin-top: 40px;
+  position: relative;
+  overflow: hidden;
+}
+.contact::after {
+  content: "";
+  position: absolute;
+  width: 440px;
+  height: 440px;
+  right: -130px;
+  bottom: -160px;
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.24), transparent 65%);
+  border-radius: 50%;
+  filter: blur(30px);
+  pointer-events: none;
+}
+.contact__grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 52px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+.contact__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #2dd4bf;
+  background: rgba(45, 212, 191, 0.12);
+  border-radius: 999px;
+  padding: 7px 16px;
+}
+.contact__kicker::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2dd4bf;
+  box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.16);
+}
+.contact__title {
+  font-size: clamp(30px, 4.5vw, 44px);
+  letter-spacing: -1px;
+  margin-top: 14px;
+}
+.contact__title::after {
+  content: "";
+  display: block;
+  width: 58px;
+  height: 4px;
+  border-radius: 999px;
+  margin-top: 12px;
+  background: linear-gradient(90deg, #2dd4bf, #22d3ee);
+}
+.contact__sub {
+  color: #94a3b8;
+  margin-top: 14px;
+  max-width: 46ch;
+  font-size: 16px;
+}
+.contact__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+.contact__form {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  padding: 26px 26px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.contact__form label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: #cbd5e1;
+}
+.contact__form input,
+.contact__form textarea {
+  font: inherit;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  padding: 12px 14px;
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.contact__form input::placeholder,
+.contact__form textarea::placeholder { color: rgba(255, 255, 255, 0.35); }
+.contact__form input:focus,
+.contact__form textarea:focus {
+  border-color: #14b8a6;
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.18);
+}
+.form__send { align-self: flex-start; border: none; margin-top: 2px; }
+.form__note { color: #5eead4; font-size: 13.5px; margin: 0; }
+

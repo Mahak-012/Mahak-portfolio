@@ -1,0 +1,61 @@
+/* ═══ skills ═══ part of the global stylesheet — import order in main.jsx defines the cascade ═══ */
+
+/* ── skills ─────────────────────────────────────────────────── */
+
+.skills__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 32px;
+}
+.skill-card {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.skill-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--teal);
+  box-shadow: var(--shadow-lg);
+}
+.skill-card__top {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 12px;
+}
+.skill-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: 14px;
+}
+.skill-icon svg { width: 24px; height: 24px; }
+.skill-icon--html        { background: #fff7ed; color: #ea580c; }
+.skill-icon--css         { background: #eff6ff; color: #2563eb; }
+.skill-icon--tailwindcss { background: #f0f9ff; color: #0ea5e9; }
+.skill-icon--javascript  { background: #fffbeb; color: #d97706; }
+.skill-icon--react       { background: #ecfeff; color: #0891b2; }
+.skill-icon--nextjs      { background: #f1f5f9; color: #0f172a; }
+[data-theme="dark"] .skill-icon--html        { background: rgba(234, 88, 12, 0.16);  color: #fb923c; }
+[data-theme="dark"] .skill-icon--css         { background: rgba(37, 99, 235, 0.18);  color: #93c5fd; }
+[data-theme="dark"] .skill-icon--tailwindcss { background: rgba(14, 165, 233, 0.16); color: #7dd3fc; }
+[data-theme="dark"] .skill-icon--javascript  { background: rgba(217, 119, 6, 0.16);  color: #fcd34d; }
+[data-theme="dark"] .skill-icon--react       { background: rgba(8, 145, 178, 0.18);  color: #67e8f9; }
+[data-theme="dark"] .skill-icon--nextjs      { background: rgba(148, 163, 184, 0.16); color: #e2e8f0; }
+.skill-card__heading h3 { font-size: 16.5px; letter-spacing: -0.2px; }
+.skill-card__group {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.skill-card p { color: var(--muted); font-size: 13.5px; }
+
