@@ -53,6 +53,17 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  max-width: 62%;
+}
+.chrome-num {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--teal);
+  background: var(--teal-soft);
+  border-radius: 999px;
+  padding: 3px 10px;
 }
 
 .proj-card__screen {
@@ -89,9 +100,10 @@
   white-space: nowrap;
 }
 .proj-tag--mahakcouture { background: #18181b; color: #fafafa; }
-.proj-tag--brightsmile  { background: #ccfbf1; color: #115e59; }
 .proj-tag--techstem     { background: #e0e7ff; color: #3730a3; }
-.proj-tag--veylora      { background: #fde68a; color: #78350f; }
+.proj-tag--bookease     { background: #d1fae5; color: #065f46; }
+.proj-tag--nexuscrm     { background: #dbeafe; color: #1e3a8a; }
+.proj-tag--studiocore   { background: #ffe4e6; color: #9f1239; }
 
 .proj-card__screenlink { display: block; }
 .proj-card__screen {
@@ -107,6 +119,58 @@
   pointer-events: none;
 }
 .proj-card:hover .proj-card__screen::after { opacity: 1; }
+
+/* ── phone mockup — mobile preview, screen ke bottom-right corner me ── */
+.proj-card__phone {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  height: 74%;
+  aspect-ratio: 9 / 19;
+  background: linear-gradient(160deg, #1e293b, #0f172a);
+  border-radius: 18px;
+  padding: 5px;
+  box-shadow:
+    0 14px 30px rgba(2, 6, 23, 0.45),
+    0 0 0 1px rgba(148, 163, 184, 0.28);
+  z-index: 2;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.proj-card__phone-inner {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 13px;
+  overflow: hidden;
+  background: #0f172a;
+  position: relative;
+}
+.proj-card__phone-inner::before {
+  /* notch pill */
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 38%;
+  height: 7px;
+  background: #0f172a;
+  border-radius: 999px;
+  z-index: 3;
+}
+.proj-card__phone-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+.proj-card:hover .proj-card__phone {
+  transform: translateY(-6px) rotate(-1.5deg);
+  box-shadow:
+    0 22px 40px rgba(2, 6, 23, 0.5),
+    0 0 0 1.5px rgba(20, 184, 166, 0.55);
+}
 
 .proj-card__tech {
   font-size: 13px;
@@ -148,4 +212,3 @@
   background: var(--surface);
 }
 .proj-card__repo:hover { border-color: var(--teal); color: var(--teal); transform: translateY(-2px); }
-
