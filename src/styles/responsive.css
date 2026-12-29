@@ -36,3 +36,82 @@
   .proj-card__visit,
   .proj-card__repo { font-size: 13px; padding: 10px 12px; }
 }
+
+/* ═══ FINAL RESPONSIVE POLISH — sab se neeche, sab par havi ════
+   Ye block responsive.css ka aakhri hissa hai. Responsive.css
+   main.jsx mein sab se aakhri import hai, isliye ye rules
+   baqi SAB files (premium.css samet) par override karte hain.  */
+
+/* koi seedha / horizontal scroll na ho — blobs clip ho jayen */
+html, body { overflow-x: clip; }
+
+@media (max-width: 940px) {
+  .section { padding: 56px 0; }
+  .contact { padding: 72px 0; margin-top: 28px; }
+  .hero { gap: 44px; }
+  .work-grid { gap: 20px; }
+  .xp__card { padding: 18px 16px; }
+}
+
+@media (max-width: 620px) {
+  .container { width: 88%; }
+  .section { padding: 46px 0; }
+
+  /* hero blobs chhote — mobile par viewport se bahar na jayen */
+  .hero::before { width: 240px; height: 240px; top: -30px; right: -30px; }
+  .hero::after  { width: 160px; height: 160px; bottom: -20px; left: -20px; }
+
+  /* nav — chhota capsule */
+  .logo { font-size: 20px; }
+  .nav__inner { padding: 8px 12px; gap: 10px; }
+
+  /* hero — mobile spacing + full-width CTA buttons */
+  .hero { padding: 36px 0 60px; gap: 56px; }
+  .hero__headline { font-size: clamp(32px, 9.5vw, 42px); letter-spacing: -1px; margin: 12px 0 10px; }
+  .hero__intro { font-size: 15.5px; }
+  .hero__visual { height: 360px; max-width: 320px; }
+  .hero__glow { width: 300px; height: 300px; top: 12px; }
+  .hero__dots { width: 96px; height: 72px; }
+  .hero__cta { gap: 10px; }
+  .hero__cta .btn { flex: 1 1 100%; justify-content: center; }
+
+  /* about */
+  .about__lead { font-size: 18px; }
+  .about__company { gap: 12px; padding: 16px; }
+  .about__company img { width: 52px; height: 52px; padding: 6px; }
+  .about__company h3 { font-size: 16.5px; }
+
+  /* skills */
+  .skills__grid { gap: 12px; }
+  .skill-card { padding: 15px 15px; }
+  .skill-icon { width: 40px; height: 40px; border-radius: 12px; }
+  .skill-icon svg { width: 21px; height: 21px; }
+
+  /* experience */
+  .xp { gap: 14px; }
+  .xp__card { padding: 16px 14px; }
+  .xp__top { flex-wrap: wrap; }
+
+  /* contact */
+  .contact { padding: 60px 0; }
+  .contact__form { padding: 18px 16px 20px; gap: 13px; }
+  .form__send { width: 100%; justify-content: center; }
+
+  /* footer — center */
+  .footer__inner { justify-content: center; text-align: center; }
+
+  /* tap-friendly buttons */
+  .btn { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+}
+
+@media (max-width: 400px) {
+  .skills__grid { grid-template-columns: 1fr; }
+  .about__company { flex-direction: column; align-items: flex-start; }
+  .chrome-url { max-width: 50%; font-size: 10.5px; }
+}
+
+/* chhote landscape phones — hero height na khaye */
+@media (max-height: 480px) and (orientation: landscape) {
+  .hero { padding: 20px 0 36px; gap: 28px; }
+  .hero__visual { height: 300px; }
+}

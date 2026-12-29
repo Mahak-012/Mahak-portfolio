@@ -43,18 +43,9 @@ export const ABOUT = {
   focusedLabel: "Currently focused on",
   focused: ["Web Development", "MERN Stack", "Next.js", "Business Technology"],
   cards: [
-    {
-      title: "Web Development",
-      desc: "Responsive, clean and user-friendly interfaces.",
-    },
-    {
-      title: "Business Growth",
-      desc: "Running marketing, communication and client relationships at Okiiee.",
-    },
-    {
-      title: "Continuous Learning",
-      desc: "Exploring modern technologies and better solutions.",
-    },
+    { title: "Web Development", desc: "Responsive, clean and user-friendly interfaces." },
+    { title: "Business Growth", desc: "Running marketing, communication and client relationships at Okiiee." },
+    { title: "Continuous Learning", desc: "Exploring modern technologies and better solutions." },
   ],
 };
 
@@ -68,7 +59,7 @@ export const SKILLS = [
   { name: "Next.js", note: "Modern React framework", group: "Framework" },
 ];
 
-/* ── Featured Projects (4 live sites + GitHub repos) ── */
+/* ── Featured Projects (5 live sites — desktop + mobile preview) ── */
 export const PROJECTS = [
   {
     id: "mahakcouture",
@@ -79,16 +70,7 @@ export const PROJECTS = [
     domain: "e-commerce-app-eta-dun.vercel.app",
     repo: "https://github.com/Mahak-012/e-commerce-app",
     screen: "/screens/mahakcouture.jpg",
-  },
-  {
-    id: "brightsmile",
-    name: "BrightSmile Dental Clinic",
-    tag: "Healthcare",
-    tech: "Clinic website · Responsive design",
-    url: "https://dental-clinic-seven-iota.vercel.app",
-    domain: "dental-clinic-seven-iota.vercel.app",
-    repo: "https://github.com/Mahak-012/dental-clinic",
-    screen: "/screens/brightsmile.jpg",
+    screenMobile: "/screens/mahakcouture-m.jpg",
   },
   {
     id: "techstem",
@@ -99,16 +81,40 @@ export const PROJECTS = [
     domain: "techstem-technologies.vercel.app",
     repo: "https://github.com/Mahak-012/Techstem-Technologies",
     screen: "/screens/techstem.jpg",
+    screenMobile: "/screens/techstem-m.jpg",
   },
   {
-    id: "veylora",
-    name: "Veylora — Fine Dining",
-    tag: "Restaurant",
-    tech: "Fine dining website · React · Responsive UI",
-    url: "https://veylora-the-fine-dining.vercel.app",
-    domain: "veylora-the-fine-dining.vercel.app",
-    repo: "https://github.com/Mahak-012/Veylora-the-fine-dining",
-    screen: "/screens/veylora.jpg",
+    id: "bookease",
+    name: "BookEase — Appointment Booking",
+    tag: "Booking System",
+    tech: "Service booking platform · React · Slots & scheduling",
+    url: "https://appointment-booking-system-bice.vercel.app",
+    domain: "appointment-booking-system-bice.vercel.app",
+    repo: "https://github.com/Mahak-012/appointment-booking-system",
+    screen: "/screens/bookease.jpg",
+    screenMobile: "/screens/bookease-m.jpg",
+  },
+  {
+    id: "nexuscrm",
+    name: "Nexus CRM — Sales Management",
+    tag: "Sales CRM",
+    tech: "Sales management system · React · Dashboards & reports",
+    url: "https://nexus-crm-w9nd.vercel.app",
+    domain: "nexus-crm-w9nd.vercel.app",
+    repo: "https://github.com/Mahak-012/Nexus-CRM",
+    screen: "/screens/nexuscrm.jpg",
+    screenMobile: "/screens/nexuscrm-m.jpg",
+  },
+  {
+    id: "studiocore",
+    name: "Studio Core — Agency Website",
+    tag: "Agency",
+    tech: "Agency landing page · React · Modern UI",
+    url: "https://studio-core-agency-build.vercel.app",
+    domain: "studio-core-agency-build.vercel.app",
+    repo: "https://github.com/Mahak-012/studio-core-agency-build",
+    screen: "/screens/studiocore.jpg",
+    screenMobile: "/screens/studiocore-m.jpg",
   },
 ];
 

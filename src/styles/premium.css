@@ -1,0 +1,339 @@
+/* ═══ premium.css — OUTCLASS glow-up layer ═══════════════════════
+   Ye file sab styles ke BAAD import hoti hai (main.jsx me motion.css
+   ke neeche, responsive.css se pehle) — isliye ye sab par havi hai.
+   Koi purani file change nahi hoti — sirf upar se polish.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── 1. page background wash — halki teal rays dono themes me ── */
+body {
+  background:
+    radial-gradient(1100px 460px at 88% -120px, rgba(20, 184, 166, 0.10), transparent 60%),
+    radial-gradient(900px 420px at -8% 12%, rgba(6, 182, 212, 0.07), transparent 55%),
+    var(--bg);
+  background-attachment: fixed;
+}
+[data-theme="dark"] body {
+  background:
+    radial-gradient(1100px 460px at 88% -120px, rgba(45, 212, 191, 0.12), transparent 60%),
+    radial-gradient(900px 420px at -8% 12%, rgba(34, 211, 238, 0.07), transparent 55%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+::selection { background: rgba(20, 184, 166, 0.30); }
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, var(--cyan), var(--teal)); }
+
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 6px; }
+
+/* ── 2. navbar — floating glass capsule ─────────────────────── */
+.nav {
+  top: 12px;
+  background: transparent;
+  border-bottom: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+/* anchor jump par section headings nav ke peeche na chhupen */
+#home, #about, #skills, #projects, #experience, #contact { scroll-margin-top: 92px; }
+.nav__inner {
+  background: var(--nav-bg);
+  backdrop-filter: blur(18px) saturate(1.5);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 10px 24px;
+  margin-top: 14px;
+  box-shadow: 0 10px 34px rgba(15, 23, 42, 0.10);
+}
+[data-theme="dark"] .nav__inner {
+  background: rgba(15, 23, 42, 0.72);
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.45);
+}
+
+.logo {
+  background: linear-gradient(90deg, var(--teal), var(--cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.logo::after { animation: dotripple 2.4s ease-in-out infinite; }
+@keyframes dotripple {
+  0%   { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.45); }
+  70%  { box-shadow: 0 0 0 8px rgba(13, 148, 136, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0); }
+}
+
+.nav__links a { position: relative; padding: 4px 1px; }
+.nav__links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--teal), var(--cyan));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+.nav__links a:hover::after { transform: scaleX(1); }
+
+.theme-btn { border-radius: 999px; }
+.theme-btn:hover {
+  background: linear-gradient(135deg, var(--teal), var(--cyan));
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 8px 20px rgba(13, 148, 136, 0.35);
+}
+
+/* ── 3. hero — zinda feel: floating figure, pulsing glow, drifting blobs ── */
+.hero { padding: 84px 0 96px; }
+
+.hero__glow { animation: glowbreathe 5s ease-in-out infinite alternate; }
+@keyframes glowbreathe {
+  from { opacity: 0.7; transform: translateX(-50%) scale(1); }
+  to   { opacity: 1;   transform: translateX(-50%) scale(1.08); }
+}
+
+.hero__figure { animation: floaty 7s ease-in-out infinite; }
+@keyframes floaty {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%      { transform: translateX(-50%) translateY(-12px); }
+}
+
+.hero::before { animation: blobdrift 11s ease-in-out infinite alternate; }
+.hero::after  { animation: blobdrift 9s ease-in-out infinite alternate-reverse; }
+@keyframes blobdrift {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(18px, 26px) scale(1.1); }
+}
+
+.hero__social a {
+  border-radius: 13px;
+  background: linear-gradient(145deg, var(--surface), var(--bg-soft));
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.07);
+}
+.hero__social a:hover {
+  background: linear-gradient(135deg, var(--teal), var(--cyan));
+  color: #fff;
+  border-color: transparent;
+  transform: translateY(-4px) rotate(-3deg);
+  box-shadow: 0 12px 26px rgba(13, 148, 136, 0.38);
+}
+
+/* ── 4. buttons — primary gradient hamesha halka sa chalta hai ── */
+.btn--primary {
+  background: linear-gradient(120deg, #0d9488, #06b6d4, #0d9488);
+  background-size: 200% 100%;
+  animation: gradshift 6s ease infinite;
+}
+.btn--ghost { position: relative; overflow: hidden; }
+.btn--ghost:hover {
+  border-color: var(--teal);
+  color: var(--teal);
+  background: var(--teal-soft);
+  box-shadow: 0 10px 26px rgba(13, 148, 136, 0.22);
+}
+
+/* ── 5. section headers — bada animated underline + ripple dot ── */
+.section { padding: 76px 0; }
+
+.section__kicker,
+.hero__kicker {
+  border: 1px solid rgba(20, 184, 166, 0.25);
+  background: var(--teal-soft);
+  box-shadow: 0 4px 14px rgba(13, 148, 136, 0.10);
+}
+.section__kicker::before,
+.hero__kicker::before { animation: dotripple 2.6s ease-in-out infinite; }
+
+.section__title::after {
+  width: 76px;
+  height: 5px;
+  background: linear-gradient(90deg, var(--teal), var(--cyan), var(--teal));
+  background-size: 200% 100%;
+  animation: gradshift 6s linear infinite;
+  box-shadow: 0 3px 12px rgba(13, 148, 136, 0.35);
+}
+
+/* ── 6. project cards — shine sweep, glow border, phone tilt ── */
+.proj-card {
+  border-radius: 20px;
+  transition:
+    transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.28s ease,
+    border-color 0.28s ease;
+}
+.proj-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(20, 184, 166, 0.55);
+  box-shadow:
+    0 26px 60px rgba(13, 148, 136, 0.22),
+    0 0 0 1px rgba(20, 184, 166, 0.35),
+    0 0 44px rgba(20, 184, 166, 0.14);
+}
+
+.proj-card__chrome {
+  background: linear-gradient(90deg, var(--bg-soft) 55%, rgba(20, 184, 166, 0.10));
+}
+.chrome-num {
+  background: linear-gradient(135deg, var(--teal), var(--cyan));
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.35);
+}
+
+/* shine sweep screenshot par */
+.proj-card__screen::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -70%;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.30), transparent);
+  transform: skewX(-16deg);
+  transition: left 0.6s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+.proj-card:hover .proj-card__screen::before { left: 130%; }
+.proj-card:hover .proj-card__screen img { transform: scale(1.06); }
+
+.proj-tag {
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+}
+[data-theme="dark"] .proj-tag { border-color: rgba(255, 255, 255, 0.12); }
+
+/* phone mockup — glare strip + zyada pyara hover */
+.proj-card__phone::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -45%;
+  width: 35%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.20), transparent);
+  transform: skewX(-14deg);
+  transition: left 0.55s ease;
+  pointer-events: none;
+  border-radius: 13px;
+  z-index: 4;
+}
+.proj-card:hover .proj-card__phone::after { left: 120%; }
+.proj-card:hover .proj-card__phone {
+  transform: translateY(-10px) rotate(-2.4deg);
+  box-shadow:
+    0 26px 48px rgba(2, 6, 23, 0.55),
+    0 0 0 1.5px rgba(20, 184, 166, 0.6),
+    0 0 30px rgba(20, 184, 166, 0.28);
+}
+
+.proj-card:hover .proj-card__body h3 { color: var(--teal); }
+.proj-card__body h3 { transition: color 0.25s ease; }
+
+.proj-card__visit {
+  background: linear-gradient(120deg, #0d9488, #06b6d4, #0d9488);
+  background-size: 200% 100%;
+  background-position: 0% 50%;
+  transition: background-position 0.4s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.proj-card__visit:hover { background-position: 100% 50%; }
+
+/* ── 7. about cards — gradient dot + sweep ──────────────────── */
+.about-card { position: relative; overflow: hidden; }
+.about-card__dot {
+  background: linear-gradient(135deg, var(--teal), var(--cyan));
+  box-shadow: 0 0 0 4px var(--teal-soft);
+}
+.about-card:hover { box-shadow: var(--shadow-lg); }
+
+.skill-card { position: relative; overflow: hidden; }
+.skill-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -70%;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(20, 184, 166, 0.10), transparent);
+  transform: skewX(-16deg);
+  transition: left 0.55s ease;
+  pointer-events: none;
+}
+.skill-card:hover::before { left: 130%; }
+.skill-card:hover { transform: translateY(-6px); }
+.skill-icon { box-shadow: 0 6px 14px rgba(15, 23, 42, 0.10); }
+
+/* ── 8. experience cards ────────────────────────────────────── */
+.xp__card {
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.xp__card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 44px rgba(13, 148, 136, 0.16);
+}
+.xp__card li::before { box-shadow: 0 0 0 3px var(--teal-soft); }
+.xp__period { transition: transform 0.2s ease; }
+.xp__card:hover .xp__period { transform: scale(1.04); }
+
+/* ── 9. contact — glassier form, glowing orb ────────────────── */
+.contact__form {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 22px;
+  box-shadow: 0 30px 80px rgba(2, 6, 23, 0.45);
+}
+.contact__form input,
+.contact__form textarea { border-radius: 14px; }
+.contact__form input:focus,
+.contact__form textarea:focus { box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.22); }
+.contact::after { animation: glowbreathe2 7s ease-in-out infinite alternate; }
+@keyframes glowbreathe2 {
+  from { opacity: 0.65; transform: scale(1); }
+  to   { opacity: 1;    transform: scale(1.12); }
+}
+
+/* ── 10. footer — gradient top line ─────────────────────────── */
+.footer { position: relative; }
+.footer::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--teal), var(--cyan), transparent);
+}
+
+/* ── 11. reduced motion — sab animations band ───────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .hero__figure,
+  .hero__glow,
+  .hero::before,
+  .hero::after,
+  .logo::after,
+  .btn--primary,
+  .section__kicker::before,
+  .hero__kicker::before,
+  .section__title::after,
+  .contact::after {
+    animation: none !important;
+  }
+}
+
+/* ── 12. mobile — halka nav capsule, fixed wash off ─────────── */
+@media (max-width: 940px) {
+  .nav__inner { padding: 8px 18px; margin-top: 10px; }
+}
+
+@media (max-width: 620px) {
+  body { background-attachment: scroll; }
+  .nav__inner { margin-top: 8px; padding: 8px 14px; }
+  .proj-card:hover { transform: translateY(-4px); }
+  .hero { padding: 64px 0 72px; }
+}
