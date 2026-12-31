@@ -1,3 +1,7 @@
+/* ═══ footer ═══ part of the global stylesheet — import order in main.jsx defines the cascade ═══ */
+
+/* ── footer — centered stack: logo, Okiiee pill, copy ───────── */
+
 .footer {
   position: relative;
   border-top: 1px solid var(--line);
@@ -39,6 +43,37 @@
   transform: translateY(-2px);
   border-color: var(--teal);
   box-shadow: 0 10px 26px rgba(13, 148, 136, 0.28);
+}
+
+/* social row — LinkedIn, GitHub, Instagram, Threads, X */
+.footer__social {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.footer__social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  transition:
+    color 0.18s ease,
+    border-color 0.18s ease,
+    background 0.18s ease,
+    transform 0.18s ease;
+}
+.footer__social a:hover {
+  color: var(--teal);
+  border-color: var(--teal);
+  background: var(--teal-soft);
+  transform: translateY(-3px);
 }
 
 .footer__copy { color: var(--muted); font-size: 13.5px; margin: 0; }

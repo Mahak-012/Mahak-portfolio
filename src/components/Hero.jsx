@@ -4,6 +4,8 @@ import {
   IconLinkedIn,
   IconGitHub,
   IconInstagram,
+  IconThreads,
+  IconX,
   IconMail,
 } from "./icons.jsx";
 
@@ -42,6 +44,12 @@ export default function Hero() {
           </a>
           <a href={PROFILE.instagram} target="_blank" rel="noreferrer" aria-label="Instagram">
             <IconInstagram />
+          </a>
+          <a href={PROFILE.threads} target="_blank" rel="noreferrer" aria-label="Threads">
+            <IconThreads />
+          </a>
+          <a href={PROFILE.twitter} target="_blank" rel="noreferrer" aria-label="X (Twitter)">
+            <IconX />
           </a>
           <a href={`mailto:${PROFILE.email}`} aria-label="Email">
             <IconMail />

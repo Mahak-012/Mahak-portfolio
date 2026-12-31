@@ -1,9 +1,3 @@
-/* ═══════════════════════════════════════════════════════════════
-   SIRF YE FILE EDIT KARO — poori site isi se update hoti hai.
-
-   TODO wali cheezein apni real values se replace kar do.
-   ═══════════════════════════════════════════════════════════════ */
-
 export const PROFILE = {
   name: "Mahak",
   fullName: "Mahak",
@@ -20,6 +14,8 @@ export const PROFILE = {
   linkedin: "https://www.linkedin.com/in/mahak-webdev/",
   github: "https://github.com/Mahak-012",
   instagram: "https://www.instagram.com/mahak_codes22",
+  threads: "https://www.threads.com/@mahak_codes22",
+  twitter: "https://x.com/mahakcodes22",
 };
 
 /* ── About (locked copy) ── */
@@ -43,9 +39,18 @@ export const ABOUT = {
   focusedLabel: "Currently focused on",
   focused: ["Web Development", "MERN Stack", "Next.js", "Business Technology"],
   cards: [
-    { title: "Web Development", desc: "Responsive, clean and user-friendly interfaces." },
-    { title: "Business Growth", desc: "Running marketing, communication and client relationships at Okiiee." },
-    { title: "Continuous Learning", desc: "Exploring modern technologies and better solutions." },
+    {
+      title: "Web Development",
+      desc: "Responsive, clean and user-friendly interfaces.",
+    },
+    {
+      title: "Business Growth",
+      desc: "Running marketing, communication and client relationships at Okiiee.",
+    },
+    {
+      title: "Continuous Learning",
+      desc: "Exploring modern technologies and better solutions.",
+    },
   ],
 };
 

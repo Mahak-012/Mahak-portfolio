@@ -1,3 +1,5 @@
+/* ── base responsive ────────────────────────────────────────── */
+
 @media (max-width: 940px) {
   .hero { grid-template-columns: 1fr; padding-top: 48px; gap: 44px; }
   .hero__visual { height: 500px; max-width: 440px; }
@@ -30,6 +32,11 @@
   /* nav — chhota capsule */
   .logo { font-size: 20px; }
   .nav__inner { padding: 8px 12px; gap: 10px; }
+
+  /* hero social — 6 icons chhoti mobile par fit hon */
+  .hero__social { gap: 9px; flex-wrap: wrap; }
+  .hero__social a { width: 38px; height: 38px; }
+  .hero__social-line { flex: 1; min-width: 18px; }
 
   /* about */
   .about__lead { font-size: 18px; }
