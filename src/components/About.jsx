@@ -1,7 +1,8 @@
 import { ABOUT } from "../data/profile.js";
 import SectionHeader from "./SectionHeader.jsx";
+import { IconExternal } from "./icons.jsx";
 
-/* ═══ About — intro, Okiiee company card + focus cards ═════════ */
+/* ═══ About — intro, Okiiee company card (link) + focus cards ══ */
 
 export default function About() {
   return (
@@ -23,14 +24,24 @@ export default function About() {
         </div>
 
         <div className="about__cards">
-          <div className="about__company">
+          {/* Okiiee card — ab clickable hai, seedha okiiee.com khulta hai */}
+          <a
+            className="about__company"
+            href="https://okiiee.com"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Visit Okiiee — okiiee.com"
+          >
             <img src={ABOUT.company.logo} alt="Okiiee logo" loading="lazy" />
             <div>
               <span className="about__company-badge">{ABOUT.company.role}</span>
               <h3>{ABOUT.company.name}</h3>
               <p>{ABOUT.company.desc}</p>
+              <span className="about__company-visit">
+                Visit okiiee.com <IconExternal />
+              </span>
             </div>
-          </div>
+          </a>
           {ABOUT.cards.map((c) => (
             <div className="about-card" key={c.title}>
               <span className="about-card__dot" />

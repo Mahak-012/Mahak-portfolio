@@ -1,72 +1,59 @@
-/* ═══ projects ═══ part of the global stylesheet — import order in main.jsx defines the cascade ═══ */
-
-/* ── work grid ──────────────────────────────────────────────── */
-
 .work-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 26px;
-  margin-top: 40px;
+  margin-top: 44px;
+}
+
+/* pehla project = featured full-width; baqi 4 cards perfect 2x2 */
+@media (min-width: 621px) {
+  .work-grid .proj-card--featured { grid-column: 1 / -1; }
 }
 
 .proj-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: 22px;
   overflow: hidden;
   background: var(--surface);
   box-shadow: var(--shadow);
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
-  display: flex;
-  flex-direction: column;
+  transition:
+    transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.28s ease,
+    border-color 0.28s ease;
 }
 .proj-card:hover {
   transform: translateY(-6px);
   box-shadow: var(--shadow-lg);
-  border-color: var(--teal);
+  border-color: rgba(20, 184, 166, 0.5);
 }
 
-.proj-card__chrome {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
-  background: var(--bg-soft);
-  border-bottom: 1px solid var(--line);
+/* hover par upar teal hairline — subtle outclass touch */
+.proj-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--teal), var(--cyan), transparent);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  z-index: 5;
+  pointer-events: none;
 }
-.chrome-dots { display: flex; gap: 5px; }
-.chrome-dots i {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #cbd5e1;
-}
-.chrome-dots i:first-child { background: #f87171; }
-.chrome-dots i:nth-child(2) { background: #fbbf24; }
-.chrome-dots i:nth-child(3) { background: #34d399; }
-.chrome-url {
-  font-size: 12px;
-  color: var(--muted);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 3px 12px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  max-width: 62%;
-}
-.chrome-num {
-  margin-left: auto;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  color: var(--teal);
-  background: var(--teal-soft);
-  border-radius: 999px;
-  padding: 3px 10px;
-}
+.proj-card:hover::before { opacity: 1; }
 
+/* ── screenshot ─────────────────────────────────────────────── */
+
+.proj-card__screenlink {
+  display: block;
+  position: relative;
+}
 .proj-card__screen {
+  position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
   background: var(--bg-soft);
@@ -76,111 +63,115 @@
   height: 100%;
   object-fit: cover;
   object-position: top;
-  transition: transform 0.35s ease;
+  transition: transform 0.45s ease;
 }
 .proj-card:hover .proj-card__screen img { transform: scale(1.04); }
 
-.proj-card__body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-.proj-card__row {
+/* ── featured card — desktop + mobile side by side ────────────
+   Clean rounded frames, koi fake browser chrome nahi.           */
+
+.proj-card--featured .proj-card__screen {
+  aspect-ratio: auto;
+  height: 210px; /* mobile-first; tablet/desktop neeche barhte hain */
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 10px;
+  align-items: stretch;
+  gap: 12px;
+  padding: 12px;
+  background:
+    radial-gradient(420px 220px at 88% 0%, rgba(20, 184, 166, 0.12), transparent 65%),
+    var(--bg-soft);
 }
-.proj-card__body h3 { font-size: 17px; letter-spacing: -0.3px; }
-.proj-card__body p { font-size: 14px; color: var(--muted); flex: 1; }
 
-.proj-tag {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.6px;
-  text-transform: uppercase;
-  padding: 4px 10px;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-.proj-tag--mahakcouture { background: #18181b; color: #fafafa; }
-.proj-tag--techstem     { background: #e0e7ff; color: #3730a3; }
-.proj-tag--bookease     { background: #d1fae5; color: #065f46; }
-.proj-tag--nexuscrm     { background: #dbeafe; color: #1e3a8a; }
-.proj-tag--studiocore   { background: #ffe4e6; color: #9f1239; }
-
-.proj-card__screenlink { display: block; }
-.proj-card__screen {
-  position: relative;
-}
-.proj-card__screen::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 55%, rgba(13, 148, 136, 0.16));
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-}
-.proj-card:hover .proj-card__screen::after { opacity: 1; }
-
-/* ── phone mockup — mobile preview, screen ke bottom-right corner me ── */
-.proj-card__phone {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  height: 74%;
-  aspect-ratio: 9 / 19;
-  background: linear-gradient(160deg, #1e293b, #0f172a);
-  border-radius: 18px;
-  padding: 5px;
-  box-shadow:
-    0 14px 30px rgba(2, 6, 23, 0.45),
-    0 0 0 1px rgba(148, 163, 184, 0.28);
-  z-index: 2;
+.proj-card__shot {
+  margin: 0;
+  height: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 30px rgba(2, 6, 23, 0.16);
+  background: var(--bg-soft);
   transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
-.proj-card__phone-inner {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: 13px;
-  overflow: hidden;
-  background: #0f172a;
-  position: relative;
-}
-.proj-card__phone-inner::before {
-  /* notch pill */
-  content: "";
-  position: absolute;
-  top: 4px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 38%;
-  height: 7px;
-  background: #0f172a;
-  border-radius: 999px;
-  z-index: 3;
-}
-.proj-card__phone-inner img {
+.proj-card__shot img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: top;
   display: block;
 }
-.proj-card:hover .proj-card__phone {
-  transform: translateY(-6px) rotate(-1.5deg);
+.proj-card--featured .proj-card__shot--desk { flex: 1; }
+.proj-card--featured .proj-card__shot--mob {
+  flex: 0 0 auto;
+  aspect-ratio: 9 / 19;
+}
+.proj-card:hover .proj-card__shot--mob {
+  transform: translateY(-6px);
   box-shadow:
-    0 22px 40px rgba(2, 6, 23, 0.5),
-    0 0 0 1.5px rgba(20, 184, 166, 0.55);
+    0 18px 38px rgba(2, 6, 23, 0.24),
+    0 0 0 1.5px rgba(20, 184, 166, 0.45);
 }
 
-.proj-card__tech {
-  font-size: 13px;
-  color: var(--muted);
+@media (min-width: 621px) {
+  .proj-card--featured .proj-card__screen {
+    height: 300px;
+    gap: 16px;
+    padding: 16px;
+  }
+  .proj-card__shot { border-radius: 14px; }
+}
+
+@media (max-width: 620px) {
+  .proj-card--featured .proj-card__shot--mob { display: none; }
+}
+
+/* ── body — number + tag + title + buttons ──────────────────── */
+
+.proj-card__body {
+  padding: 20px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+.proj-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.proj-card__num {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 1px;
+  background: linear-gradient(90deg, var(--teal), var(--cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.proj-card__body h3 { font-size: 19px; letter-spacing: -0.4px; margin-top: 2px; }
+.proj-card__tech { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+
+/* tag — sab cards par ek hi glass teal chip */
+.proj-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  padding: 5px 13px;
+  border-radius: 999px;
+  white-space: nowrap;
+  color: var(--teal);
+  background: var(--teal-soft);
+  border: 1px solid rgba(20, 184, 166, 0.3);
+  flex: none;
 }
 
 .proj-card__links {
   display: flex;
   gap: 10px;
   margin-top: auto;
+  padding-top: 6px;
 }
 .proj-card__visit,
 .proj-card__repo {
@@ -189,10 +180,10 @@
   align-items: center;
   justify-content: center;
   gap: 7px;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 13.5px;
   border-radius: 999px;
-  padding: 9px 14px;
+  padding: 11px 16px;
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 .proj-card__visit {
@@ -212,3 +203,22 @@
   background: var(--surface);
 }
 .proj-card__repo:hover { border-color: var(--teal); color: var(--teal); transform: translateY(-2px); }
+
+/* ── featured desktop — screens left, content right ─────────── */
+
+@media (min-width: 941px) {
+  .proj-card--featured { flex-direction: row; align-items: stretch; }
+  .proj-card--featured .proj-card__screenlink { flex: 1.15; }
+  .proj-card--featured .proj-card__screen { height: 380px; gap: 18px; padding: 18px; }
+  .proj-card--featured .proj-card__body {
+    flex: 1;
+    justify-content: center;
+    gap: 13px;
+    padding: 34px 36px;
+  }
+  /* links ko auto-margin se neeche na dhakela jaye — cluster centered rahe */
+  .proj-card--featured .proj-card__links { margin-top: 10px; padding-top: 0; }
+  .proj-card--featured h3 { font-size: 26px; letter-spacing: -0.6px; }
+  .proj-card--featured .proj-card__tech { font-size: 14.5px; }
+  .proj-card--featured .proj-card__num { font-size: 36px; }
+}

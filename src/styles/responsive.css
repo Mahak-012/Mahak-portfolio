@@ -1,55 +1,13 @@
-/* ═══ responsive ═══ part of the global stylesheet — import order in main.jsx defines the cascade ═══ */
-
-/* ── responsive ─────────────────────────────────────────────── */
-
 @media (max-width: 940px) {
-  .hero { grid-template-columns: 1fr; padding-top: 48px; gap: 72px; }
+  .hero { grid-template-columns: 1fr; padding-top: 48px; gap: 44px; }
   .hero__visual { height: 500px; max-width: 440px; }
   .about { grid-template-columns: 1fr; gap: 32px; }
   .work-grid { grid-template-columns: 1fr 1fr; }
   .skills__grid { grid-template-columns: 1fr 1fr; }
   .contact__grid { grid-template-columns: 1fr; gap: 40px; }
   .nav__links { display: none; }
-}
-
-@media (max-width: 620px) {
-  .work-grid { grid-template-columns: 1fr; }
-  .skills__grid { grid-template-columns: 1fr 1fr; }
-  .hero__visual { height: 420px; }
-  .hero__glow { width: 360px; height: 360px; top: 20px; }
-  .hero__dots { width: 120px; height: 90px; bottom: 50px; left: -6px; }
-  .form__row { grid-template-columns: 1fr; }
-  .contact__form { padding: 20px 18px 22px; }
-  .footer__copy { margin-left: 0; width: 100%; }
-
-  /* projects — pyara compact mobile card */
-  .work-grid { gap: 22px; margin-top: 30px; }
-  .proj-card__chrome { padding: 8px 12px; }
-  .chrome-url { font-size: 11px; padding: 3px 10px; max-width: 55%; }
-  .chrome-num { font-size: 10px; padding: 2px 8px; }
-  .proj-card__phone { right: 8px; bottom: 8px; height: 70%; border-radius: 14px; padding: 4px; }
-  .proj-card__phone-inner { border-radius: 10px; }
-  .proj-card__phone-inner::before { height: 6px; width: 40%; }
-  .proj-card__body { padding: 16px 16px 18px; gap: 7px; }
-  .proj-card__body h3 { font-size: 16px; }
-  .proj-card__links { gap: 8px; }
-  .proj-card__visit,
-  .proj-card__repo { font-size: 13px; padding: 10px 12px; }
-}
-
-/* ═══ FINAL RESPONSIVE POLISH — sab se neeche, sab par havi ════
-   Ye block responsive.css ka aakhri hissa hai. Responsive.css
-   main.jsx mein sab se aakhri import hai, isliye ye rules
-   baqi SAB files (premium.css samet) par override karte hain.  */
-
-/* koi seedha / horizontal scroll na ho — blobs clip ho jayen */
-html, body { overflow-x: clip; }
-
-@media (max-width: 940px) {
   .section { padding: 56px 0; }
   .contact { padding: 72px 0; margin-top: 28px; }
-  .hero { gap: 44px; }
-  .work-grid { gap: 20px; }
   .xp__card { padding: 18px 16px; }
 }
 
@@ -58,34 +16,26 @@ html, body { overflow-x: clip; }
   .section { padding: 46px 0; }
 
   /* hero blobs chhote — mobile par viewport se bahar na jayen */
+  .hero { padding: 36px 0 60px; gap: 56px; }
+  .hero__visual { height: 360px; max-width: 320px; }
+  .hero__glow { width: 300px; height: 300px; top: 12px; }
+  .hero__dots { width: 96px; height: 72px; bottom: 50px; left: -6px; }
   .hero::before { width: 240px; height: 240px; top: -30px; right: -30px; }
-  .hero::after  { width: 160px; height: 160px; bottom: -20px; left: -20px; }
+  .hero::after { width: 160px; height: 160px; bottom: -20px; left: -20px; }
+  .hero__headline { font-size: clamp(32px, 9.5vw, 42px); letter-spacing: -1px; margin: 12px 0 10px; }
+  .hero__intro { font-size: 15.5px; }
+  .hero__cta { gap: 10px; }
+  .hero__cta .btn { flex: 1 1 100%; justify-content: center; }
 
   /* nav — chhota capsule */
   .logo { font-size: 20px; }
   .nav__inner { padding: 8px 12px; gap: 10px; }
-
-  /* hero — mobile spacing + full-width CTA buttons */
-  .hero { padding: 36px 0 60px; gap: 56px; }
-  .hero__headline { font-size: clamp(32px, 9.5vw, 42px); letter-spacing: -1px; margin: 12px 0 10px; }
-  .hero__intro { font-size: 15.5px; }
-  .hero__visual { height: 360px; max-width: 320px; }
-  .hero__glow { width: 300px; height: 300px; top: 12px; }
-  .hero__dots { width: 96px; height: 72px; }
-  .hero__cta { gap: 10px; }
-  .hero__cta .btn { flex: 1 1 100%; justify-content: center; }
 
   /* about */
   .about__lead { font-size: 18px; }
   .about__company { gap: 12px; padding: 16px; }
   .about__company img { width: 52px; height: 52px; padding: 6px; }
   .about__company h3 { font-size: 16.5px; }
-
-  /* skills */
-  .skills__grid { gap: 12px; }
-  .skill-card { padding: 15px 15px; }
-  .skill-icon { width: 40px; height: 40px; border-radius: 12px; }
-  .skill-icon svg { width: 21px; height: 21px; }
 
   /* experience */
   .xp { gap: 14px; }
@@ -95,23 +45,276 @@ html, body { overflow-x: clip; }
   /* contact */
   .contact { padding: 60px 0; }
   .contact__form { padding: 18px 16px 20px; gap: 13px; }
+  .form__row { grid-template-columns: 1fr; }
   .form__send { width: 100%; justify-content: center; }
+  .contact__links { gap: 10px; }
+  .contact__links .btn { flex: 1 1 100%; justify-content: center; }
 
-  /* footer — center */
-  .footer__inner { justify-content: center; text-align: center; }
+  /* projects — compact mobile cards */
+  .work-grid { grid-template-columns: 1fr; gap: 20px; margin-top: 30px; }
+  .proj-card__body { padding: 17px 16px 20px; gap: 8px; }
+  .proj-card__body h3 { font-size: 17px; }
+  .proj-card__num { font-size: 24px; }
+  .proj-card__links { gap: 8px; }
+  .proj-card__visit,
+  .proj-card__repo { font-size: 13px; padding: 10px 12px; }
 
   /* tap-friendly buttons */
   .btn { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 }
 
 @media (max-width: 400px) {
-  .skills__grid { grid-template-columns: 1fr; }
   .about__company { flex-direction: column; align-items: flex-start; }
-  .chrome-url { max-width: 50%; font-size: 10.5px; }
 }
 
 /* chhote landscape phones — hero height na khaye */
 @media (max-height: 480px) and (orientation: landscape) {
   .hero { padding: 20px 0 36px; gap: 28px; }
   .hero__visual { height: 300px; }
+}
+
+/* ═══ V2 UPGRADE — nav actions + mobile hamburger menu ═════════ */
+
+.nav__actions { display: flex; align-items: center; gap: 10px; }
+
+.nav__burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.nav__burger:hover { color: var(--teal); border-color: var(--teal); }
+.nav__burger span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.28s ease, opacity 0.2s ease;
+}
+.nav__burger--open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav__burger--open span:nth-child(2) { opacity: 0; }
+.nav__burger--open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.nav__menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 4%;
+  right: 4%;
+  max-width: 1120px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  background: var(--nav-bg);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(2, 6, 23, 0.28);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+  z-index: 60;
+}
+.nav__menu--open { opacity: 1; visibility: visible; transform: translateY(0); }
+
+.nav__menu a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 14px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 15.5px;
+  color: var(--ink);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.3s ease, transform 0.3s ease, background 0.15s ease, color 0.15s ease;
+}
+.nav__menu--open a { opacity: 1; transform: translateX(0); }
+.nav__menu a:hover,
+.nav__menu a:active { background: var(--teal-soft); color: var(--teal); }
+
+.nav__menu .nav__menu-cta {
+  justify-content: center;
+  margin-top: 6px;
+  background: linear-gradient(135deg, var(--teal), var(--cyan));
+  color: #fff;
+}
+.nav__menu .nav__menu-cta:hover,
+.nav__menu .nav__menu-cta:active {
+  background: linear-gradient(135deg, var(--teal), var(--cyan));
+  color: #fff;
+}
+
+[data-theme="dark"] .nav__menu { box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); }
+
+/* ═══ V2 UPGRADE — Okiiee reach + copy email + purpose select ══ */
+
+.about__company { cursor: pointer; }
+.about__company-visit {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  padding: 6px 14px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.about__company:hover .about__company-visit { background: #fff; color: #0d9488; }
+
+.contact__okiiee {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  margin-top: 26px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(45, 212, 191, 0.16), rgba(34, 211, 238, 0.08));
+  border: 1px solid rgba(45, 212, 191, 0.35);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+.contact__okiiee:hover {
+  transform: translateY(-4px);
+  border-color: rgba(45, 212, 191, 0.7);
+  box-shadow: 0 18px 44px rgba(2, 6, 23, 0.45);
+}
+.contact__okiiee::after {
+  content: "";
+  position: absolute;
+  top: -60%;
+  right: -20%;
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, rgba(45, 212, 191, 0.22), transparent 65%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.contact__okiiee-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #5eead4;
+  background: rgba(45, 212, 191, 0.14);
+  border: 1px solid rgba(45, 212, 191, 0.4);
+  border-radius: 999px;
+  padding: 4px 12px;
+}
+.contact__okiiee h3 { color: #fff; font-size: 17.5px; margin: 10px 0 6px; }
+.contact__okiiee p { color: #94a3b8; font-size: 13.5px; line-height: 1.6; margin-bottom: 12px; }
+.contact__okiiee-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #2dd4bf;
+  transition: gap 0.2s ease, color 0.2s ease;
+}
+.contact__okiiee:hover .contact__okiiee-link { gap: 11px; color: #5eead4; }
+
+.contact__copy { font-size: 14px; }
+
+.contact__form select {
+  font: inherit;
+  color: #fff;
+  padding: 12px 40px 12px 14px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.6)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat right 14px center / 16px,
+    rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.contact__form select:focus {
+  border-color: #14b8a6;
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.18);
+}
+.contact__form select option { color: #0f172a; background: #fff; }
+
+.form__note a { color: #5eead4; font-weight: 700; text-decoration: underline; }
+
+/* ═══ WHATSAPP UPGRADE — brand green send + chat buttons ═══════ */
+
+.form__send--wa,
+.contact__wa {
+  background: linear-gradient(120deg, #16a34a, #25d366, #16a34a);
+  background-size: 200% 100%;
+  animation: gradshift 6s ease infinite;
+  border: none;
+  color: #fff;
+  box-shadow: 0 8px 22px rgba(37, 211, 102, 0.32);
+}
+.form__send--wa:hover,
+.contact__wa:hover {
+  background-position: 100% 50%;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(37, 211, 102, 0.45);
+}
+
+.form__hint {
+  color: #94a3b8;
+  font-size: 12.5px;
+  line-height: 1.55;
+  margin: -8px 0 0;
+}
+
+/* ═══ no horizontal scroll — hero blobs clip ho jayen ══════════ */
+
+html, body { overflow-x: clip; }
+
+/* ═══ V2 MOBILE — burger visible + slim skills + clean text ════ */
+
+@media (max-width: 940px) {
+  .nav__burger { display: flex; }
+}
+@media (min-width: 941px) {
+  .nav__menu { display: none; }
+}
+
+@media (max-width: 620px) {
+  /* skills — slim pyari list, bade bade boxes nahi */
+  .skills__grid { grid-template-columns: 1fr; gap: 10px; margin-top: 26px; }
+  .skill-card { padding: 13px 16px; }
+  .skill-card__top { gap: 11px; margin-bottom: 6px; }
+  .skill-icon { width: 38px; height: 38px; border-radius: 11px; box-shadow: none; }
+  .skill-icon svg { width: 19px; height: 19px; }
+  .skill-card__heading h3 { font-size: 15px; }
+  .skill-card__group { font-size: 9px; letter-spacing: 1.1px; }
+  .skill-card p { font-size: 12.8px; }
+
+  /* text rough na lage — mobile typography smooth */
+  .section__title { font-size: clamp(26px, 7vw, 34px); }
+  .section__sub { font-size: 14.5px; }
+  .hero__kicker,
+  .section__kicker { font-size: 11px; letter-spacing: 1.6px; padding: 6px 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav__menu,
+  .nav__menu a { transition: none; }
+  .form__send--wa,
+  .contact__wa { animation: none; }
 }
